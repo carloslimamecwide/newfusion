@@ -56,7 +56,7 @@ export function HeroSculpture({ alt }: { alt: string }) {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 680 ? 1.1 : 1.5));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.shadowMap.type = THREE.PCFShadowMap;
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(31, 1, 0.1, 30);

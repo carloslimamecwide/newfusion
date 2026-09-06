@@ -3,7 +3,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { getPathname, Link, usePathname, useRouter } from "@/i18n/navigation";
 import { Wordmark } from "@/components/Wordmark";
 import { Icon } from "@/components/Icon";
 import type { Locale } from "@/i18n/routing";
@@ -32,8 +32,21 @@ export function Header() {
     { href: "/servicos", label: t("services") },
     { href: "/sobre", label: t("studio") },
     { href: `/${locale}#processo`, label: t("process"), native: true },
-    { href: `/${locale}/contacto#faq`, label: t("faq"), native: true },
+    { href: `${getPathname({ locale, href: "/contacto" })}#faq`, label: t("faq"), native: true },
   ];
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function handleDesktop() {
+      if (!desktop.matches) return;
+      const focusWasInMenu = mobileNavRef.current?.contains(document.activeElement)
+        || document.activeElement === menuButtonRef.current;
+      setMenuState("closed");
+      if (focusWasInMenu) document.querySelector<HTMLElement>(".site-logo")?.focus();
+    }
+    desktop.addEventListener("change", handleDesktop);
+    return () => desktop.removeEventListener("change", handleDesktop);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -77,15 +90,16 @@ export function Header() {
   }
 
   function handleMenuKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (!open) return;
     if (event.key === "Escape") {
       event.preventDefault();
       closeMenu(true);
       return;
     }
     if (event.key !== "Tab" || !mobileNavRef.current) return;
-    const focusable = Array.from(
+    const focusable = [menuButtonRef.current, ...Array.from(
       mobileNavRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
-    );
+    )].filter((element): element is HTMLElement => element !== null);
     if (focusable.length === 0) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -99,7 +113,7 @@ export function Header() {
   }
 
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={handleMenuKeyDown}>
       <div className="site-header-inner">
         <Link href="/" aria-label={t("homeLabel")} className="site-logo">
           <Wordmark />
@@ -133,7 +147,7 @@ export function Header() {
           aria-label={open ? t("closeMenu") : t("openMenu")}
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          onClick={() => (open ? closeMenu() : openMenu())}
+          onClick={() => (open ? closeMenu(true) : openMenu())}
           data-menu-open={open}
         >
           <span className="menu-toggle-icon"><Icon name={open ? "close" : "menu"} size={21} /></span>
@@ -149,7 +163,6 @@ export function Header() {
           aria-hidden={!open}
           inert={!open}
           data-state={menuState}
-          onKeyDown={handleMenuKeyDown}
           onAnimationEnd={(event) => {
             if (event.target === event.currentTarget && menuState === "closing") setMenuState("closed");
           }}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 
 export type CapabilityItem = {
@@ -10,6 +10,13 @@ export type CapabilityItem = {
   title: string;
   label: string;
 };
+
+function positions(rail: HTMLDivElement) {
+  const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-capability-card]"));
+  const origin = cards[0]?.offsetLeft ?? 0;
+  const maximum = Math.max(0, rail.scrollWidth - rail.clientWidth);
+  return cards.map((card) => Math.min(maximum, card.offsetLeft - origin));
+}
 
 export function CapabilityRail({
   items,
@@ -24,28 +31,44 @@ export function CapabilityRail({
 }) {
   const railRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [limits, setLimits] = useState({ previous: false, next: false });
+
 
   function move(direction: -1 | 1) {
     const rail = railRef.current;
     if (!rail) return;
-    const card = rail.querySelector<HTMLElement>("[data-capability-card]");
-    const step = (card?.offsetWidth ?? rail.clientWidth * 0.75) + 14;
-    rail.scrollBy({ left: direction * step, behavior: "smooth" });
+    const targets = positions(rail);
+    const target = direction === 1
+      ? targets.find((left) => left > rail.scrollLeft + 1)
+      : targets.findLast((left) => left < rail.scrollLeft - 1);
+    if (target === undefined) return;
+    rail.scrollTo({ left: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 
-  function updateActive() {
+  const updateActive = useCallback(() => {
     const rail = railRef.current;
     if (!rail) return;
-    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-capability-card]"));
-    const closest = cards.reduce(
-      (best, card, index) => {
-        const distance = Math.abs(card.offsetLeft - rail.scrollLeft);
+    const closest = positions(rail).reduce(
+      (best, left, index) => {
+        const distance = Math.abs(left - rail.scrollLeft);
         return distance < best.distance ? { index, distance } : best;
       },
       { index: 0, distance: Number.POSITIVE_INFINITY },
     );
     setActive(closest.index);
-  }
+    const previous = rail.scrollLeft > 1;
+    const next = rail.scrollLeft < rail.scrollWidth - rail.clientWidth - 1;
+    setLimits((current) => current.previous === previous && current.next === next ? current : { previous, next });
+  }, []);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const observer = new ResizeObserver(updateActive);
+    observer.observe(rail);
+    Array.from(rail.children).forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [updateActive]);
 
   return (
     <div className="capability-rail-shell" role="region" aria-label={regionLabel}>
@@ -67,8 +90,8 @@ export function CapabilityRail({
           {items.map((item, index) => <span key={item.image} data-active={index === active} />)}
         </div>
         <div className="capability-buttons">
-          <button type="button" onClick={() => move(-1)} aria-label={previousLabel}><Icon name="arrow-left" size={17} /></button>
-          <button type="button" onClick={() => move(1)} aria-label={nextLabel}><Icon name="arrow" size={17} /></button>
+          <button type="button" onClick={() => move(-1)} disabled={!limits.previous} aria-label={previousLabel}><Icon name="arrow-left" size={17} /></button>
+          <button type="button" onClick={() => move(1)} disabled={!limits.next} aria-label={nextLabel}><Icon name="arrow" size={17} /></button>
         </div>
       </div>
     </div>
