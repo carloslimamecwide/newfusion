@@ -47,9 +47,9 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
-      <Section className="border-b border-line bg-bg pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <Section className="page-intro border-b border-line bg-bg pb-20 pt-14 sm:pb-28 sm:pt-20">
         <Link href="/portfolio" className="editorial-link editorial-link-back hero-sequence-item hero-sequence-eyebrow"><Icon name="arrow-left" size={17} />{t("allWork")}</Link>
-        <div className="mt-12 grid gap-9 lg:grid-cols-12 lg:items-end">
+        <div className="mt-6 grid gap-6 md:mt-12 md:gap-9 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="hero-sequence-item hero-sequence-eyebrow text-sm font-semibold text-brand">{item[loc].clientLabel}</p>
             <h1 className="page-title mt-6" data-reveal="words">

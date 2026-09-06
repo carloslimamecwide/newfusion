@@ -1519,16 +1519,16 @@ details > summary::-webkit-details-marker {
 
   .home-hero-inner {
     display: block;
-    padding-block-start: 3rem;
+    padding-block-start: 1.5rem;
   }
 
   .home-hero-copy {
-    padding-block: 1rem 0;
+    padding-block: 0;
   }
 
   .hero-kicker {
     max-width: 20rem;
-    margin-block-end: 1.8rem;
+    margin-block-end: 1.25rem;
   }
 
   .home-hero-title {
@@ -1654,6 +1654,16 @@ details > summary::-webkit-details-marker {
 
   .page-title {
     font-size: clamp(3.1rem, 14.5vw, 4.6rem);
+  }
+
+  .page-intro {
+    padding-block-start: 1.5rem;
+  }
+
+  .page-hero {
+    min-height: auto;
+    padding-block-end: 2.5rem;
+    align-items: flex-start;
   }
 
   .contact-title {

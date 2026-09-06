@@ -45,11 +45,11 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   return (
     <>
-      <Section className="border-b border-line bg-bg pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <Section className="page-intro border-b border-line bg-bg pb-20 pt-14 sm:pb-28 sm:pt-20">
         <Link href="/servicos" className="editorial-link editorial-link-back hero-sequence-item hero-sequence-eyebrow">
           <Icon name="arrow-left" size={17} />{t("allServices")}
         </Link>
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mt-6 grid gap-6 md:mt-12 md:gap-8 lg:grid-cols-12 lg:items-end">
           <h1 className="page-title lg:col-span-8" data-reveal="words">
             <AnimatedText text={service[loc].title} mode="words" />
           </h1>
