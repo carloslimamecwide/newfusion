@@ -1,14 +1,9 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://webfusionlab.pt";
+import { getSiteUrl } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    sitemap: getSiteUrl() + "/sitemap.xml",
   };
 }

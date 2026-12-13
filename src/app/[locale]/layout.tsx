@@ -1,116 +1,68 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { Manrope } from "next/font/google";
-import { routing, type Locale } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
+import { LinkParamsProvider } from "@/i18n/Link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { MotionObserver } from "@/components/MotionObserver";
 import { PageTransition } from "@/components/PageTransition";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, siteName } from "@/lib/site";
+import { services, serviceSlug } from "@/content/services";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
+const manrope = localFont({
+  src: "../../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  weight: "200 800", variable: "--font-manrope", display: "swap",
 });
 
-type Props = {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-};
-
-export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#f8f7f4",
-};
-
+type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#faf9f7" };
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
-  const site = getSiteUrl();
-
-  return {
-    metadataBase: new URL(site),
-    title: {
-      default: t("defaultTitle"),
-      template: `%s · ${t("siteName")}`,
-    },
-    description: t("defaultDescription"),
-    alternates: {
-      canonical: `${site}/${locale}`,
-      languages: {
-        pt: `${site}/pt`,
-        en: `${site}/en`,
-      },
-    },
-    openGraph: {
-      type: "website",
-      locale: locale === "pt" ? "pt_PT" : "en_US",
-      siteName: t("siteName"),
-      title: t("defaultTitle"),
-      description: t("defaultDescription"),
-      url: `${site}/${locale}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("defaultTitle"),
-      description: t("defaultDescription"),
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
+  applicationName: siteName,
+  title: siteName,
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+};
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-
   setRequestLocale(locale);
   const messages = await getMessages();
-
+  const t = await getTranslations("home");
+  const nav = await getTranslations("nav");
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "WebFusionLab",
-    url: getSiteUrl(),
-    description:
-      locale === "pt"
-        ? "Estúdio boutique de websites, e-commerce e produtos digitais para PME e marcas."
-        : "Boutique studio for websites, e-commerce, and digital products for SMEs and brands.",
-    areaServed: ["PT", "Worldwide"],
-    knowsLanguage: ["pt", "en"],
-    priceRange: "€€",
+    "@type": "Organization",
+    "@id": getSiteUrl() + "/#organization",
+    name: siteName, url: getSiteUrl(), description: t("metaDescription"),
+    knowsLanguage: routing.locales,
+    areaServed: ["Portugal", "Spain", "Europe"],
   };
+  const slugs = Object.fromEntries(services.map(service => [
+    serviceSlug(service, locale),
+    Object.fromEntries(routing.locales.map(l => [l, serviceSlug(service, l)])),
+  ]));
 
   return (
-    <html
-      lang={locale}
-      data-scroll-behavior="smooth"
-      className={`${manrope.variable} h-full`}
-    >
-      <body className="flex min-h-full flex-col bg-bg font-body text-fg antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <NextIntlClientProvider messages={messages}>
-          <MotionObserver />
-          <a href="#main-content" className="skip-link">
-            {locale === "pt" ? "Saltar para o conteúdo" : "Skip to content"}
-          </a>
-          <Header />
-          <main id="main-content" tabIndex={-1} className="flex-1">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <Footer locale={locale as Locale} />
+    <html lang={locale === "en" ? "en" : locale === "pt" ? "pt-PT" : "es-ES"} className={manrope.variable} data-scroll-behavior="smooth">
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <NextIntlClientProvider messages={{ nav: messages.nav, demo: messages.demo }}>
+          <LinkParamsProvider>
+            <a href="#main-content" className="skip-link">{nav("skip")}</a>
+            <Header slugs={slugs} />
+            <main id="main-content" tabIndex={-1}>
+              <PageTransition>{children}</PageTransition>
+            </main>
+            <Footer slugs={slugs} />
+          </LinkParamsProvider>
         </NextIntlClientProvider>
       </body>
     </html>

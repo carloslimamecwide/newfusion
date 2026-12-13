@@ -8,7 +8,7 @@ export default async function NotFound() {
   const t = await getTranslations("common");
 
   return (
-    <Section className="flex min-h-[72vh] items-center border-b border-line bg-surface">
+    <Section className="flex min-h-[60vh] items-center">
       <div className="grid w-full gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <p className="eyebrow hero-sequence-item hero-sequence-eyebrow">404</p>
@@ -17,8 +17,8 @@ export default async function NotFound() {
           </h1>
         </div>
         <div className="lg:col-span-4">
-          <p className="hero-sequence-item hero-sequence-copy leading-relaxed text-fg-muted">{t("notFoundText")}</p>
-          <Link href="/" className="button-primary hero-sequence-item hero-sequence-actions mt-8">{t("backHome")}<Icon name="arrow" size={17} /></Link>
+          <p className="body-copy">{t("notFoundText")}</p>
+          <Link href="/" className="button-primary hero-sequence-item hero-sequence-actions mt-8">{t("backHome")}<span className="button-icon"><Icon name="arrow" /></span></Link>
         </div>
       </div>
     </Section>

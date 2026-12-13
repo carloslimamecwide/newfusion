@@ -9,7 +9,7 @@ import { Section } from "@/components/Section";
 import { CallToAction } from "@/components/CallToAction";
 import { Icon } from "@/components/Icon";
 import { AnimatedText } from "@/components/AnimatedText";
-import { getLocalizedAlternates, getLocalizedSocialMetadata } from "@/lib/metadata";
+import { caseMetadata } from "@/lib/metadata";
 import type { Locale } from "@/i18n/routing";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -23,18 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = getPublishedCase(slug);
   if (!item) return {};
   const loc = locale as Locale;
-  return {
-    title: item[loc].title,
-    description: item[loc].summary,
-    alternates: getLocalizedAlternates(loc, { pt: `/portfolio/${slug}`, en: `/portfolio/${slug}` }),
-    ...getLocalizedSocialMetadata(
-      loc,
-      item[loc].title,
-      item[loc].summary,
-      `/portfolio/${slug}`,
-      { url: item.cover.src, alt: getCaseImageAlt(item.cover, loc) },
-    ),
-  };
+  return caseMetadata(loc, slug, item[loc].title, item[loc].summary, {
+    url: item.cover.src, alt: getCaseImageAlt(item.cover, loc),
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -82,7 +73,7 @@ export default async function CaseStudyPage({ params }: Props) {
             {(["challenge", "solution", "result"] as const).map((key, index) => (
               <section key={key} className="border-t border-line pt-7 first:border-0 first:pt-0" data-reveal="rise" data-reveal-index={index}>
                 <h2 className="text-sm font-semibold text-brand">{t(key)}</h2>
-                <p className="mt-5 font-display text-3xl font-medium leading-[1.08] tracking-[-0.04em] text-navy sm:text-4xl">{item[loc][key]}</p>
+                <p className="mt-5 item-title">{item[loc][key]}</p>
               </section>
             ))}
           </div>
@@ -95,7 +86,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <div className="mt-12 grid border-y border-line sm:grid-cols-2 lg:grid-cols-3 lg:divide-x lg:divide-line">
             {item.metrics.map((metric, index) => (
               <div key={metric[loc].label} className="border-b border-line py-7 sm:px-7 lg:border-b-0" data-reveal="rise" data-reveal-index={Math.min(index, 5)}>
-                <p className="font-display text-5xl font-semibold tracking-[-0.05em] text-navy">{metric.value}</p>
+                <p className="section-title">{metric.value}</p>
                 <p className="mt-3 text-sm text-fg-muted">{metric[loc].label}</p>
               </div>
             ))}

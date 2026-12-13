@@ -1,17 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 
-export type LocalizedImage = {
-  src: string;
-  pt: { alt: string };
-  en: { alt: string };
-};
-
-export type CaseMetric = {
-  value: string;
-  pt: { label: string };
-  en: { label: string };
-};
-
+export type LocalizedImage = { src: string } & Record<Locale, { alt: string }>;
+export type CaseMetric = { value: string } & Record<Locale, { label: string }>;
 export type CaseStudy = {
   slug: string;
   published: boolean;
@@ -19,35 +9,19 @@ export type CaseStudy = {
   gallery: LocalizedImage[];
   tags: string[];
   metrics: CaseMetric[];
-  pt: {
-    title: string;
-    clientLabel: string;
-    summary: string;
-    context: string;
-    challenge: string;
-    solution: string;
-    result: string;
-    stack: string[];
-  };
-  en: {
-    title: string;
-    clientLabel: string;
-    summary: string;
-    context: string;
-    challenge: string;
-    solution: string;
-    result: string;
-    stack: string[];
-  };
-};
+} & Record<Locale, {
+  title: string;
+  clientLabel: string;
+  summary: string;
+  context: string;
+  challenge: string;
+  solution: string;
+  result: string;
+  stack: string[];
+}>;
 
-/*
- * Cases are intentionally empty until real, publishable screenshots and
- * outcomes are supplied. Never populate this collection with stock imagery,
- * fabricated metrics, or unapproved client names.
- */
+// Only publish authorised projects with verifiable details. Demos stay separate.
 export const cases: CaseStudy[] = [];
-
 export const publishedCases = cases.filter((item) => item.published);
 
 export function getPublishedCase(slug: string) {

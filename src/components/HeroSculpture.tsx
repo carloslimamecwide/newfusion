@@ -1,15 +1,30 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 type NavigatorWithConnection = Navigator & {
   connection?: { saveData?: boolean };
 };
 
+const animated = "(min-width: 48rem) and (prefers-reduced-motion: no-preference)";
+
+function subscribe(onChange: () => void) {
+  const media = window.matchMedia(animated);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function canAnimate() {
+  return window.matchMedia(animated).matches && !(navigator as NavigatorWithConnection).connection?.saveData;
+}
+
+const still = () => false;
+
 export function HeroSculpture({ alt }: { alt: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animate = useSyncExternalStore(subscribe, canAnimate, still);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -25,19 +40,14 @@ export function HeroSculpture({ alt }: { alt: string }) {
     let scrollProgress = 0;
     const pointer = { x: 0, y: 0 };
     const easedPointer = { x: 0, y: 0 };
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as NavigatorWithConnection).connection?.saveData === true;
-    const staticFrame = reduceMotion || saveData;
-
-    if (staticFrame) {
+    if (!animate) {
       hostElement.dataset.webgl = "fallback";
       return;
     }
 
     async function initialise() {
-      const probe = document.createElement("canvas");
-      const supportsWebGL = Boolean(probe.getContext("webgl2") || probe.getContext("webgl"));
-      if (!supportsWebGL) {
+      const context = canvasElement.getContext("webgl2", { alpha: true, antialias: true });
+      if (!context) {
         hostElement.dataset.webgl = "fallback";
         return undefined;
       }
@@ -49,18 +59,18 @@ export function HeroSculpture({ alt }: { alt: string }) {
 
         const renderer = new THREE.WebGLRenderer({
           canvas: canvasElement,
+          context,
           alpha: true,
-          antialias: window.innerWidth > 680,
-          powerPreference: "high-performance",
+          antialias: true,
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 680 ? 1.1 : 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFShadowMap;
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(31, 1, 0.1, 30);
-        camera.position.set(0.1, 0.05, 5.6);
+        camera.position.set(0, 0.05, 5.6);
 
         const sculpture = new THREE.Group();
         sculpture.rotation.set(-0.28, -0.24, -0.08);
@@ -70,7 +80,7 @@ export function HeroSculpture({ alt }: { alt: string }) {
           InstanceType<typeof THREE.TubeGeometry> | InstanceType<typeof THREE.SphereGeometry>
         > = [];
         const layerCount = 68;
-        const curvePoints = window.innerWidth < 680 ? 48 : 70;
+        const curvePoints = 70;
 
         const createSignalPoint = (u: number, v: number) => {
           const x = THREE.MathUtils.lerp(-1.58, 1.58, u);
@@ -134,7 +144,7 @@ export function HeroSculpture({ alt }: { alt: string }) {
         const key = new THREE.DirectionalLight("#fffdf8", 4.4);
         key.position.set(-3.5, 5, 5);
         key.castShadow = true;
-        key.shadow.mapSize.set(window.innerWidth < 680 ? 512 : 1024, window.innerWidth < 680 ? 512 : 1024);
+        key.shadow.mapSize.set(1024, 1024);
         key.shadow.camera.near = 0.1;
         key.shadow.camera.far = 14;
         scene.add(key);
@@ -152,8 +162,7 @@ export function HeroSculpture({ alt }: { alt: string }) {
         const resize = () => {
           const { width, height } = hostElement.getBoundingClientRect();
           if (width <= 0 || height <= 0) return;
-          const responsiveScale = THREE.MathUtils.clamp(1.28 - width * 0.0006, 0.76, 1);
-          sculpture.scale.setScalar(responsiveScale);
+          sculpture.scale.setScalar(0.82);
           renderer.setSize(width, height, false);
           camera.aspect = width / height;
           camera.updateProjectionMatrix();
@@ -163,14 +172,14 @@ export function HeroSculpture({ alt }: { alt: string }) {
           const seconds = time * 0.001;
           easedPointer.x += (pointer.x - easedPointer.x) * 0.045;
           easedPointer.y += (pointer.y - easedPointer.y) * 0.045;
-          sculpture.rotation.y = -0.34 + easedPointer.x * 0.18 + (staticFrame ? 0 : seconds * 0.035) + scrollProgress * 0.14;
+          sculpture.rotation.y = -0.29 + easedPointer.x * 0.12 + Math.sin(seconds * 0.35) * 0.13 + scrollProgress * 0.14;
           sculpture.rotation.x = -0.04 + easedPointer.y * 0.09 + scrollProgress * 0.035;
-          sculpture.position.y = staticFrame ? 0 : Math.sin(seconds * 0.7) * 0.025;
+          sculpture.position.y = Math.sin(seconds * 0.7) * 0.025;
           renderer.render(scene, camera);
         };
 
         const loop = (time: number) => {
-          if (disposed || !visible || !pageVisible || staticFrame) return;
+          if (disposed || !visible || !pageVisible) return;
           draw(time);
           animationFrame = window.requestAnimationFrame(loop);
         };
@@ -178,9 +187,7 @@ export function HeroSculpture({ alt }: { alt: string }) {
         const start = () => {
           window.cancelAnimationFrame(animationFrame);
           if (disposed) return;
-          if (staticFrame) {
-            draw();
-          } else if (visible && pageVisible) {
+          if (visible && pageVisible) {
             animationFrame = window.requestAnimationFrame(loop);
           }
         };
@@ -254,24 +261,34 @@ export function HeroSculpture({ alt }: { alt: string }) {
     }
 
     let cleanup: (() => void) | undefined;
-    void initialise().then((disposeScene) => {
-      cleanup = disposeScene;
-    });
+    const activate = () => {
+      if (disposed) return;
+      void initialise().then((disposeScene) => {
+        if (disposed) disposeScene?.();
+        else cleanup = disposeScene;
+      });
+    };
+    const idle = typeof window.requestIdleCallback === "function";
+    const handle = idle
+      ? window.requestIdleCallback(activate, { timeout: 1800 })
+      : window.setTimeout(activate, 500);
 
     return () => {
+      if (idle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
       disposed = true;
       window.cancelAnimationFrame(animationFrame);
       cleanup?.();
     };
-  }, []);
+  }, [animate]);
 
   return (
     <div ref={hostRef} className="hero-sculpture" data-webgl="loading" role="img" aria-label={alt}>
       <Image
-        src="/images/editorial/hero-data-flow.webp"
+        src="/images/editorial/vuump-wave.webp"
         alt=""
         fill
-        priority
+        loading="eager"
         fetchPriority="high"
         sizes="(max-width: 767px) 100vw, 58vw"
         className="hero-sculpture-fallback object-contain"

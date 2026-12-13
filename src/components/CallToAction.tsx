@@ -11,9 +11,9 @@ export function CallToAction({ title, text, button }: { title: string; text: str
           <h2 className="section-title text-paper" data-reveal="words"><AnimatedText text={title} mode="words" /></h2>
         </div>
         <div className="lg:col-span-4 lg:col-start-9">
-          <p className="max-w-xl text-lg leading-relaxed text-paper/70" data-reveal="rise" data-reveal-index="1">{text}</p>
+          <p className="max-w-xl text-paper/70" data-reveal="rise" data-reveal-index="1">{text}</p>
           <Link href="/contacto" className="button-inverse mt-8" data-reveal="rise" data-reveal-index="2">
-            {button}<Icon name="arrow" size={18} />
+            {button}<span className="button-icon"><Icon name="arrow" /></span>
           </Link>
         </div>
       </div>

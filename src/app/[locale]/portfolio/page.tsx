@@ -9,7 +9,7 @@ import { PageHero } from "@/components/PageHero";
 import { CallToAction } from "@/components/CallToAction";
 import { Icon } from "@/components/Icon";
 import { AnimatedText } from "@/components/AnimatedText";
-import { getLocalizedAlternates, getLocalizedSocialMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/metadata";
 import type { Locale } from "@/i18n/routing";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -19,10 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "portfolio" });
   const loc = locale as Locale;
   return {
-    title: t("title"),
-    description: t("subtitle"),
-    alternates: getLocalizedAlternates(loc, { pt: "/portfolio", en: "/portfolio" }),
-    ...getLocalizedSocialMetadata(loc, t("title"), t("subtitle"), "/portfolio"),
+    ...pageMetadata(loc, "/portfolio", t("title"), t("subtitle")),
+    robots: { index: publishedCases.length > 0, follow: true },
   };
 }
 
@@ -34,7 +32,9 @@ export default async function PortfolioPage({ params }: Props) {
 
   return (
     <>
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+      {publishedCases.length > 0 && (
+        <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+      )}
 
       <Section className="border-b border-line">
         {publishedCases.length > 0 ? (
@@ -54,7 +54,7 @@ export default async function PortfolioPage({ params }: Props) {
                     <p className="text-sm font-semibold text-brand">0{index + 1}</p>
                     <p className="text-sm text-fg-subtle">{item[loc].clientLabel}</p>
                   </div>
-                  <h2 className="mt-7 font-display text-4xl font-semibold leading-[0.96] tracking-[-0.05em] text-navy">{item[loc].title}</h2>
+                  <h2 className="mt-7 font-display item-title">{item[loc].title}</h2>
                   <p className="mt-5 leading-relaxed text-fg-muted">{item[loc].summary}</p>
                   <Link href={{ pathname: "/portfolio/[slug]", params: { slug: item.slug } }} className="editorial-link mt-7">
                     {t("viewCase")}<Icon name="arrow" size={17} />
@@ -64,14 +64,14 @@ export default async function PortfolioPage({ params }: Props) {
             ))}
           </div>
         ) : (
-          <div className="grid min-h-[30rem] gap-12 border-y border-line py-12 lg:grid-cols-12 lg:items-end lg:py-16" data-reveal="rise">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal="rise">
             <div className="lg:col-span-7">
               <p className="eyebrow">{t("emptyLabel")}</p>
-              <h2 className="section-title mt-8" data-reveal="words"><AnimatedText text={t("emptyTitle")} mode="words" /></h2>
+              <h1 className="section-title mt-5"><AnimatedText text={t("emptyTitle")} mode="words" /></h1>
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <p className="leading-relaxed text-fg-muted">{t("emptyText")}</p>
-              <Link href="/contacto" className="editorial-link mt-8">{t("emptyCta")}<Icon name="arrow" size={17} /></Link>
+              <p className="body-copy">{t("emptyText")}</p>
+              <Link href={{ pathname: "/", hash: "trabalho" }} className="editorial-link mt-8">{t("emptyCta")}<Icon name="arrow" size={17} /></Link>
             </div>
           </div>
         )}

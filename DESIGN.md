@@ -1,151 +1,86 @@
 ---
-name: WebFusionLab
-description: Monochrome kinetic identity for a boutique digital studio
+name: Vuump
+description: Identidade monocromática para desenvolvimento e marketing digital
 colors:
   paper: "oklch(0.985 0.004 85)"
-  paper-soft: "oklch(0.962 0.004 85)"
+  surface: "oklch(0.962 0.004 85)"
+  surface-2: "oklch(0.946 0.004 85)"
   ink: "oklch(0.145 0.006 255)"
   ink-soft: "oklch(0.245 0.006 255)"
   graphite: "oklch(0.48 0.006 255)"
   line: "oklch(0.865 0.005 255)"
   line-dark: "oklch(0.28 0.006 255)"
+  success: "oklch(0.48 0.12 155)"
+  danger: "oklch(0.49 0.16 25)"
 typography:
   family: "Manrope, system-ui, sans-serif"
-  displaySize: "clamp(4rem, 6.1vw, 7.25rem)"
-  displayWeight: 400
-  displayLineHeight: 0.88
-  headlineSize: "clamp(2.5rem, 4.8vw, 5rem)"
-  bodySize: "clamp(1rem, 1.15vw, 1.125rem)"
+  displaySize: "clamp(2.25rem, 14cqi, 6.25rem)"
+  displayWeight: 490
+  displayLineHeight: 1.025
+  headlineSize: "var(--size-section)"
+  bodySize: "var(--size-copy)"
 rounded:
   control: "999px"
   media: "4px"
 spacing:
-  gutter: "clamp(1.25rem, 4vw, 4.5rem)"
-  section: "clamp(5.5rem, 9.5vw, 9rem)"
+  gutter: "clamp(1.25rem, 5vw, 4.5rem)"
+  section: "var(--section-y)"
 ---
 
-# Design System: WebFusionLab
+# Sistema visual da Vuump
 
-## Creative North Star: “The Living Object”
+A composição usa fundo de papel, tinta escura, títulos de grande escala e linhas finas. A escultura tridimensional na abertura e a demonstração de campanha são os principais elementos visuais. A tipografia distingue a oferta, os nomes da equipa e as ações.
 
-A página parece um estúdio impresso que ganhou movimento. A grelha e a tipografia são muito silenciosas; a escultura 3D, as imagens monocromáticas e os contrastes de secção dão-lhe presença. A referência visual é seguida na composição e no ritmo, adaptando a linguagem e o conteúdo à WebFusionLab sem copiar nomes, pessoas ou projetos.
+## Fundamentos
 
-Três palavras físicas orientam decisões: **precisa, escultural, silenciosa**.
+- Usar as variáveis de [globals.css](src/app/globals.css) e os módulos CSS de cada página. A classe `.wrap` limita a largura útil a 1380 px com margens fluidas.
+- Alternar o fundo `--paper` com bandas `--ink` para serviços, processo e chamadas à ação. Reservar `--graphite` para texto de apoio e `--line` para separadores de 1 px.
+- Manter cantos retos ou com raio máximo de 4 px nas imagens. Usar formas arredondadas nas ações principais e nos controlos circulares.
+- Reservar as cores de sucesso e erro para estados funcionais, sempre acompanhados por texto. Evitar sombras em blocos de texto, gradientes nas letras e grelhas de cartões decorativos.
+- Usar imagens locais de [public/images](public/images). Explicar o conteúdo relevante no texto alternativo e usar `alt=""` nas imagens puramente decorativas. Uma imagem conceptual não representa um cliente nem um resultado real.
 
-## Foundations
+## Tipografia
 
-- **Canvas:** branco neutro ligeiramente quente (`paper`), nunca branco puro clínico.
-- **Contrast bands:** preto suave (`ink`) com texto `paper` para serviços e processo.
-- **Grid:** 12 colunas, largura útil máxima de 1480 px, gutters fluidos.
-- **Rhythm:** cada secção tem uma ideia dominante; grandes intervalos separam capítulos.
-- **Lines:** 1 px, cinza frio e baixa opacidade. A estrutura é desenhada com regras e alinhamentos.
-- **Corners:** 0–4 px em imagens e superfícies; pills apenas em ações e marcadores circulares.
-- **Shadows:** reservadas à escultura e à fotografia do CTA; nunca em contentores de texto.
+A fonte variável Manrope é servida localmente com `next/font/local`. O logótipo tipográfico é `vuump.`, numa linha, com peso 800. Em texto corrido, escrever «Vuump».
 
-## Color
+- A escala fluida está em [globals.css](src/app/globals.css). Escolher o estilo pela função do texto. Os módulos de página definem a grelha e o espaço disponível.
+- O título de abertura ocupa três linhas e adapta-se à largura da coluna. O traço baixo final é decorativo e fica oculto dos leitores de ecrã.
+- Usar `--type-page` nos títulos das páginas e `--type-feature` para os nomes de serviço junto de uma imagem. As secções usam `--type-section`, os perfis e pacotes usam `--type-title` e as funções, serviços e etapas usam `--type-item`.
+- As introduções usam `--type-lead` com entrelinha de 1,43. Os parágrafos usam `--type-copy` com entrelinha de 1,55. Reservar `--type-action` para botões e ligações de ação, `--type-ui` para navegação e etiquetas e `--type-note` para notas.
+- Reservar as maiúsculas espaçadas para indicações curtas como «Demonstração». Evitar cortar acentos, descendentes ou nomes próprios.
 
-- **Paper:** `oklch(0.985 0.004 85)` para fundo principal.
-- **Paper soft:** `oklch(0.962 0.004 85)` para transições e estúdio.
-- **Ink:** `oklch(0.145 0.006 255)` para texto, botões e bandas.
-- **Ink soft:** `oklch(0.245 0.006 255)` para hover e superfícies escuras secundárias.
-- **Graphite:** `oklch(0.48 0.006 255)` para texto de suporte.
-- **Lines:** `oklch(0.865 0.005 255)` em claro e `oklch(0.28 0.006 255)` em escuro.
+## Navegação e ações
 
-Não existem cores de destaque decorativas. Estado, foco e erro usam contraste, contorno e texto; o erro mantém uma tonalidade funcional discreta apenas onde é necessário.
+O cabeçalho acompanha a deslocação da página. Em ecrãs largos, colocar a marca à esquerda, a navegação ao centro e o seletor PT/ES/EN com «Pedir proposta» à direita. O rodapé repete o seletor e inclui a ligação à privacidade. Ao mudar de idioma, preservar a página e o serviço selecionado.
 
-## Typography
+- Usar `.button-primary` em fundo claro e `.button-inverse` nas bandas escuras. A seta da ação principal fica dentro de um círculo. Abaixo de 344 px, a abertura omite a seta para dar espaço às duas ações. A altura mínima é 48 px.
+- Identificar as ligações secundárias com sublinhado. Os estados de foco têm contorno visível. O movimento das setas ao passar o ponteiro é opcional.
+- Abaixo de 1024 px, usar o menu nativo `details` com `summary` de 48 px. Permitir fechar com Escape e devolver o foco ao controlo.
 
-Manrope é a única família, carregada por `next/font`. A voz nasce da diferença entre escala, peso e espaço, não de múltiplas famílias.
+## Página inicial
 
-- **Hero:** 400, `clamp(4rem, 6.1vw, 7.25rem)`, line-height 0.88, tracking `-0.065em`, lowercase.
-- **Page title:** 400, `clamp(3.4rem, 6vw, 6.8rem)`, line-height 0.9.
-- **Section title:** 400, `clamp(2.5rem, 4.8vw, 5rem)`, line-height 0.94.
-- **Row title:** 450–550, 1.1–1.35rem.
-- **Body:** 400, `clamp(1rem, 1.15vw, 1.125rem)`, line-height 1.65, máximo 68ch.
-- **Labels:** 600, 0.68–0.75rem, maiúsculas e tracking moderado apenas em metadados curtos.
+1. Abrir com duas colunas, 52% para título, descrição e ações «Pedir proposta» e «Ver pacotes», 48% para a escultura com contorno circular.
+2. Apresentar uma banda escura com acesso ao catálogo e duas listas de ligações, uma por área.
+3. Identificar a campanha fictícia de arquitetura como demonstração. O diálogo simula o anúncio, a página e o pedido de visita. A simulação não envia dados. A ação final encaminha para um pedido de proposta real.
+4. Apresentar o Carlos e a Catarina pelo nome e função, com uma descrição breve e sem retratos fictícios.
+5. Numerar as quatro etapas do processo numa segunda banda escura. Fechar a página com uma pergunta e «Pedir proposta».
 
-## Navigation
+## Serviços, pacotes e contacto
 
-Header sticky sobre `paper`, 76 px em desktop e 68 px em mobile. O wordmark é empilhado em três linhas. A navegação fica visualmente centrada e o CTA preto em pill fecha a grelha. O seletor PT/EN permanece explícito.
+As páginas de serviço apresentam o âmbito, as etapas, as perguntas frequentes e a ação para pedir proposta. Mostrar os quatro pacotes em linhas numeradas. Toda a linha é uma ligação para o formulário com a opção correspondente selecionada. Manter os preços de referência fora do site.
 
-No mobile, um botão de 48 px abre um painel monocromático. O painel preserva a ordem de tabulação, fecha com `Escape`, devolve foco ao trigger, usa `aria-expanded` e torna o fundo `inert` enquanto está aberto.
+O formulário apresenta nome, email, serviço e mensagem, com etiquetas visíveis e ligação à privacidade. Associar os erros a cada campo com `aria-describedby`, anunciar o resultado com `aria-live` e evitar envios repetidos. As perguntas frequentes usam `details` e `summary`. Mostrar WhatsApp só quando existir um número válido.
 
-## Buttons and Links
+## Escultura e movimento
 
-- **Primary:** pill preta, texto `paper`, mínimo 48 px, seta dentro de um círculo subtil.
-- **Inverse:** pill `paper` numa banda preta, texto `ink`.
-- **Text link:** sem caixa, pequena seta ou ponto que se desloca no hover.
-- Feedback dura 160–220 ms e move no máximo 2 px.
+- A [escultura](src/components/HeroSculpture.tsx) combina 68 linhas tubulares, ligações e nós. Preservar o material mate, a sombra suave e o espaço entre a forma e o texto.
+- Começar pela imagem WebP local. Carregar Three.js de forma assíncrona apenas quando houver suporte para WebGL 2 e o dispositivo permitir movimento. Manter a imagem estática abaixo de 768 px, com `saveData`, com movimento reduzido ou em caso de falha gráfica.
+- Limitar a densidade de píxeis a 1,5. Ajustar o enquadramento ao tamanho do contentor e suspender a animação quando a página estiver oculta ou a escultura se afastar da área visível.
+- Usar transições breves de 160 a 220 ms nos controlos. Respeitar `prefers-reduced-motion`. A compreensão do conteúdo e a utilização do formulário devem ser independentes de movimento, WebGL e JavaScript.
 
-## Homepage
+## Revisão em diferentes ecrãs
 
-### Hero
-
-Ocupa quase um viewport. O texto vive nas colunas 2–6 e a escultura nas 6–12. O H1 quebra em três linhas; a última termina em underscore. Um marcador vertical de scroll fixa o eixo esquerdo. O círculo orbital e a assinatura circular são linhas de interface, nunca controlos.
-
-### Services
-
-Banda preta com introdução à esquerda e quatro disciplinas numa grelha aberta. Cada disciplina tem ícone real do sistema, número, título e texto breve; não existem cartões.
-
-### Capabilities
-
-Galeria horizontal com scroll-snap. Quatro imagens editoriais verticais, monocromáticas, com legenda sobreposta. Representam capacidades e não trabalho concluído. Botões anterior/seguinte são acessíveis e o scroll nativo continua disponível.
-
-### Studio
-
-Fundo `paper-soft`, manifesto curto à esquerda e duas imagens conceptuais lado a lado. As legendas “Design & estratégia” e “Engenharia & produto” descrevem disciplinas, não pessoas.
-
-### Process
-
-Banda preta com quatro passos ligados por regras e setas. Em mobile, a linha horizontal torna-se sequência vertical.
-
-### Final CTA
-
-Texto grande à esquerda, apoio no centro e fotografia horizontal de portátil sobre pedestal à direita. O botão principal repete “Vamos falar”.
-
-## Hero 3D
-
-- Three.js é importado dinamicamente dentro de um Client Component isolado.
-- A escultura representa um fluxo de dados: 68 linhas tubulares, ligações transversais e nós, fundidos numa única geometria.
-- Material branco mate, iluminação ampla e sombra de contacto; sem textura, brilho cromado ou cor.
-- Rotação lenta, flutuação máxima de 0.04 unidades, resposta amortecida ao cursor e progressão de scroll discreta.
-- A escala responde à largura do contentor entre 0.76 e 1, preservando espaço negativo entre a escultura e o título em ecrãs largos.
-- DPR limitado a 1.5 e reduzido em mobile; resize via `ResizeObserver`.
-- O render loop pausa fora do viewport e com a página oculta.
-- `saveData` e `prefers-reduced-motion` mostram imediatamente o WebP estático exportado da mesma direção artística.
-- Perda de contexto ou ausência de WebGL mostra um WebP local da mesma direção artística.
-
-## Motion
-
-- **Feedback:** 160 ms.
-- **Interaction:** 220 ms.
-- **Entrance:** 620–760 ms.
-- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)`.
-- Hero: eyebrow, linhas do título, parágrafo, ações e escultura entram numa única sequência de até 1.4 s.
-- O H1 revela linhas/palavras com máscara; não existe escrita letra a letra nem cursor.
-- As máscaras de linha reservam uma margem mínima de `0.36em` abaixo e `0.28em` nas laterais. As palavras animadas mantêm `overflow: visible` para nunca cortar descendentes ou o overhang de glifos.
-- Secções abaixo da dobra revelam título, regras e media uma vez através do `MotionObserver`.
-- Hover de imagem escala no máximo 1.018; setas avançam 3 px.
-- View Transition usa crossfade curto e deslocamento máximo de 6 px.
-- `prefers-reduced-motion: reduce` remove máscaras, scroll suave, rotação, escala e transições de página, mantendo tudo imediatamente visível.
-
-## Forms and FAQ
-
-Campos de 48 px, labels reais e radios visíveis. Foco usa contorno de 2 px com offset. Erros combinam texto e `aria-describedby`; o estado global usa `aria-live`. FAQ fica no Contacto e usa linhas abertas, não cards.
-
-## Responsive Rules
-
-- **390 px:** header compacto, hero numa coluna com escultura atrás/abaixo sem tapar o texto, galeria com cartão de 82vw, bandas empilhadas e processo vertical.
-- **768 px:** grelha de seis colunas equivalente, escultura mantém presença mas não invade o H1, galeria mostra 2.2 cartões.
-- **1440 px:** grelha completa, hero quase full-screen com relação texto/escultura próxima da referência e uma faixa da secção seguinte visível.
-- A 200% de zoom, conteúdo reflow sem scroll horizontal; pills podem quebrar texto mas nunca cortar.
-
-## Non-negotiables
-
-- Não inventar casos, clientes, equipa, testemunhos, prémios ou métricas.
-- Não usar gradientes de texto, glassmorphism, neon, raios excessivos ou grids de cards SaaS.
-- Não usar emojis, ASCII art, SVGs decorativos improvisados ou placeholders visuais.
-- Não usar imagens conceptuais como prova de trabalho.
-- Todos os visuais editoriais devem representar interfaces, dados, software, pagamentos ou infraestrutura digital; evitar cerâmica, mobiliário e objetos sem relação tecnológica.
-- Não depender de WebGL, motion, hover ou JavaScript para comunicar ou navegar.
-- Não alterar API, rotas, deployment ou pipeline.
+- **390 px** — Confirmar a ordem do título, das ações e da imagem estática. As listas, a equipa e o processo passam a uma coluna.
+- **768 px** — Confirmar a leitura da abertura em duas colunas, a navegação compacta e a ausência de sobreposição entre o título e a escultura.
+- **1440 px** — Verificar o alinhamento das margens, o equilíbrio entre texto e escultura e a leitura das duas áreas de serviço.
+- **Teclado e ampliação** — Rever os três idiomas. Testar a ligação para o conteúdo, a ordem de foco, a abertura e o fecho do diálogo, os erros e o reenvio do formulário. A 200% de ampliação, permitir a quebra dos textos e evitar deslocação horizontal.

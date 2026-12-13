@@ -1,9 +1,5 @@
-export function Wordmark({ className = "" }: { className?: string }) {
-  return (
-    <span className={`wordmark ${className}`} aria-hidden="true">
-      <span>web</span>
-      <span>fusion</span>
-      <span>lab</span>
-    </span>
-  );
+import { siteName } from "@/lib/site";
+
+export function Wordmark() {
+  return <span className="wordmark" aria-hidden="true">{siteName.toLowerCase()}.</span>;
 }

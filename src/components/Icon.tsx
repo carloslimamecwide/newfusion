@@ -15,6 +15,7 @@ export type IconName =
   | "code"
   | "calendar"
   | "external"
+  | "arrow-up-right"
   | "arrow-left"
   | "menu"
   | "close";
@@ -85,8 +86,9 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   external: <path d="M14 5h5v5M19 5l-8 8M19 13v6H5V5h6" />,
+  "arrow-up-right": <path d="M5 19 19 5M6 5h13v13" />,
   "arrow-left": <path d="M19 12H5m6-6-6 6 6 6" />,
-  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  menu: <path d="M2 8h20M2 16h20" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 };
 

@@ -4,3 +4,5 @@ node_modules
 .github
 *.md
 .env*
+test-results
+playwright-report

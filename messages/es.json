@@ -1,0 +1,120 @@
+{
+  "nav": {
+    "homeLabel": "{brand}, inicio",
+    "services": "Servicios",
+    "pricing": "Paquetes",
+    "studio": "Equipo",
+    "process": "Proceso",
+    "contact": "Contacto",
+    "privacy": "Privacidad",
+    "cta": "Pedir presupuesto",
+    "mainNavigation": "Navegación principal",
+    "mobileNavigation": "Navegación móvil",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "skip": "Saltar al contenido"
+  },
+  "home": {
+    "metaTitle": "Desarrollo web y marketing digital para pymes",
+    "metaDescription": "Creamos páginas web, tiendas online, aplicaciones a medida y campañas digitales para pymes en España, Portugal y el resto de Europa.",
+    "title": {
+      "0": "webs, apps",
+      "1": "y marketing",
+      "2": "digital"
+    },
+    "subtitle": "Creamos webs y tiendas online, desarrollamos software a medida y gestionamos campañas para atraer clientes.",
+    "packages": "Ver paquetes",
+    "art": "Escultura ondulada de líneas de datos",
+    "services": "qué hacemos",
+    "all": "Todos los servicios",
+    "development": "Desarrollo",
+    "marketing": "Marketing digital",
+    "links": {
+      "0": "Webs y tiendas online",
+      "1": "Aplicaciones web y móviles",
+      "2": "Integraciones y mantenimiento",
+      "3": "Redes sociales y contenidos",
+      "4": "Google Ads y Meta Ads",
+      "5": "SEO y estrategia digital"
+    },
+    "demo": "Demostración",
+    "demoTitle": "del anuncio a la solicitud de visita",
+    "demoText": "Descubre cómo un anuncio y una página de contacto trabajan juntos para un estudio de arquitectura.",
+    "demoAlt": "Campaña ficticia de arquitectura en móvil y ordenador",
+    "demoAction": "Ver demostración",
+    "team": "con quién trabajarás",
+    "meet": "Conoce al equipo",
+    "carlos": "Webs, tiendas online, aplicaciones e integraciones a medida.",
+    "catarina": "Estrategia, SEO, contenidos, redes sociales y publicidad online.",
+    "process": "cómo trabajamos",
+    "steps": {
+      "0": "Diagnóstico",
+      "1": "Propuesta",
+      "2": "Ejecución",
+      "3": "Seguimiento"
+    },
+    "cta": "¿qué quieres conseguir?"
+  },
+  "demo": {
+    "notice": "Simulación de un estudio ficticio. No se enviará ningún dato.",
+    "close": "Cerrar demostración",
+    "labels": {
+      "0": "Anuncio",
+      "1": "Página de campaña",
+      "2": "Solicitud de visita"
+    },
+    "titles": {
+      "0": "¿Tienes terreno para construir?",
+      "1": "Una casa a tu medida",
+      "2": "¿Qué horario prefieres?"
+    },
+    "copy": {
+      "0": "Descubre una vivienda diseñada para aprovechar la luz natural del terreno.",
+      "1": "En una visita a tu terreno evaluamos la orientación, los accesos y las vistas antes de dibujar el primer plano.",
+      "2": "Elige una franja horaria para simular la solicitud. El estudio confirmaría la fecha por correo electrónico."
+    },
+    "links": {
+      "0": "Ver el proyecto",
+      "1": "Pedir visita",
+      "2": "Simular solicitud"
+    },
+    "options": {
+      "0": "Por la mañana",
+      "1": "Por la tarde"
+    },
+    "result": "Solicitud simulada",
+    "finish": "El estudio recibiría tu preferencia horaria y el origen de la solicitud para saber qué anuncio ha generado este contacto.",
+    "again": "Reiniciar",
+    "cta": "Solicitar una campaña similar",
+    "back": "Volver",
+    "alt": "Casa de una planta con piscina y fachada acristalada."
+  },
+  "common": {
+    "notFoundTitle": "Página no encontrada",
+    "notFoundText": "Revisa la dirección o vuelve al inicio.",
+    "backHome": "Volver al inicio"
+  },
+  "portfolio": {
+    "eyebrow": "Proyectos",
+    "title": "Proyectos destacados",
+    "subtitle": "Descubre el reto de cada proyecto, las decisiones que tomamos y los resultados.",
+    "viewCase": "Ver proyecto",
+    "emptyLabel": "Proyectos",
+    "emptyTitle": "¿Quieres ver cómo trabajamos?",
+    "emptyText": "Explora una campaña y una página de contacto para un estudio de arquitectura ficticio.",
+    "emptyCta": "Ver ejemplo",
+    "cta": "¿Tienes un proyecto en mente?",
+    "ctaText": "Cuéntanos qué quieres conseguir.",
+    "ctaButton": "Pedir presupuesto",
+    "allWork": "Todos los proyectos",
+    "context": "Contexto",
+    "challenge": "Reto",
+    "solution": "Solución",
+    "result": "Resultado",
+    "results": "Resultados",
+    "technologies": "Tecnologías",
+    "caseCtaTitle": "¿Tienes un reto similar?",
+    "caseCta": "Pedir presupuesto"
+  }
+}
