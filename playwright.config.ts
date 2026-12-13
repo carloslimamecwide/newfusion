@@ -7,7 +7,11 @@ export default defineConfig({
   testMatch: "**/*.spec.ts",
   workers: 1,
   reporter: "list",
-  use: { baseURL, contextOptions: { reducedMotion: "reduce" } },
+  use: {
+    baseURL,
+    channel: process.env.PLAYWRIGHT_CHANNEL,
+    contextOptions: { reducedMotion: "reduce" },
+  },
   webServer: {
     command: "node tests/support/preview.mjs",
     url: baseURL + "/pt",
